@@ -21,113 +21,51 @@ import {
 const defaultIssueArticles = [
   {
     id: 1,
-    title: "Bridging Cinematic Narratives and Literary Depths: Fusions in Contemporary Mythological Novels Concerning Amish Tripathi’s Ram Chandra Series",
-    author: "Garima Singh",
-    category: "MYTHOLOGICAL FICTION & CINEMA",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 26-30",
-    doi: "10.5281/zenodo.1082326",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_26.pdf",
-    abstract: "This paper examines the gripping cinematic structure of the Ram Chandra Series by Amish Tripathi and explores the building of gradually diversified and multi-dimensional narratives in contemporary mythical novels."
+    title: "Editorial: The Ordinary Life of Violence",
+    author: "Dr Aritra Banerjee",
+    category: "EDITORIAL",
+    pages: "1–2",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/03_TLS_Vol_II_Issue_I_Editorial_Dr_Aritra_Banerjee.pdf"
   },
   {
     id: 2,
-    title: "Retelling the Past: Cinematic Narratives of Oppression and Resistance in Bolivia and Bengal",
-    author: "Ahana Bhandari",
-    category: "COMPARATIVE CULTURAL STUDIES",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 31-36",
-    doi: "10.5281/zenodo.1082327",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_27.pdf",
-    abstract: "Politics forms the backbone of the cinematic visions of Jorge Sanjines and Mrinal Sen, filmmakers from twentieth-century Bolivia and Bengal respectively."
+    title: "Inaudible Trauma: A Silent Tool of Violence in Saratchandra Chattopadhyay’s Arakshaneeya",
+    author: "Keya Sadhukhan",
+    category: "RESEARCH ARTICLE",
+    pages: "3–22",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/04_TLS_Vol_II_Issue_I_Paper_1_Keya_Sadhukhan.pdf"
   },
   {
     id: 3,
-    title: "What Did She Know About Transformation That We Don’t?",
-    author: "Lina Mandal",
-    category: "LITERARY THEORY & CRITICISM",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 37-41",
-    doi: "10.5281/zenodo.1082328",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_28.pdf",
-    abstract: "An old woman lingers in Sir Bertilak’s castle, silent and unnoticed. Only at the end of Sir Gawain and the Green Knight is her name revealed—Morgan le Fay."
+    title: "Bodies on Loan: Discipline, Appropriation, and Resistance in Barbie’s Princess and Fairy Narratives",
+    author: "Wrinita Sarkar",
+    category: "RESEARCH ARTICLE",
+    pages: "23–47",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/05_TLS_Vol_II_Issue_I_Paper_2_Wrinita_Sarkar.pdf"
   },
   {
     id: 4,
-    title: "Laapataa Ladies: A Cinematic Satire on Gendered Invisibility and Rural Agency",
-    author: "Satyam Kumar",
-    category: "GENDER STUDIES & FILM",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 42-47",
-    doi: "10.5281/zenodo.1082330",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_30.pdf",
-    abstract: "Kiran Rao’s Laapataa Ladies (2023) is a poignant and satirical exploration of women’s invisibility within the patriarchal fabric of rural India."
+    title: "Ritualising Violence: The Social Production of Trauma in The Lottery and The Ones Who Walk Away from Omelas",
+    author: "Soham Laha",
+    category: "RESEARCH ARTICLE",
+    pages: "48–74",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/06_TLS_Vol_II_Issue_I_Paper_3_Soham_Laha.pdf"
   },
   {
     id: 5,
-    title: "Patachitra Tradition and Artist Kalam Pauta: A Theoretical Perspective on Art and Literature",
-    author: "Dr. Rakesh Kaibartya",
-    category: "ART, FOLK TRADITION & LITERATURE",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 48-54",
-    doi: "10.5281/zenodo.1082331",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_31.pdf",
-    abstract: "Explores the traditional Patachitra artistic motifs and their theoretical resonance in contemporary literary narratives."
+    title: "Gendered Honour, Ritualised Violence, and Collective Complicity in Gabriel García Márquez’s Chronicle of a Death Foretold",
+    author: "Anushka Bose",
+    category: "RESEARCH ARTICLE",
+    pages: "75–95",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/07_TLS_Vol_II_Issue_I_Paper_4_Anushka_Bose.pdf"
   },
   {
     id: 6,
-    title: "Beyond the Characters: Nature Shapes the Story in “Ullozhukku”",
-    author: "Dona Joseph",
-    category: "ECO-CRITICISM & NARRATIVE",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 55-60",
-    doi: "10.5281/zenodo.1082332",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_32.pdf",
-    abstract: "Ullozhukku is a 2024 Malayalam drama film exploring female agency and ecological symbolism amid Kerala floods."
-  },
-  {
-    id: 7,
-    title: "How Ideology Shapes Consumption: The Case of Oil Palm Industry and Red Meat Production",
-    author: "Souvik Karmakar",
-    category: "ENVIRONMENTAL SCIENCES & POLICY",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 61-68",
-    doi: "10.5281/zenodo.1082333",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_.33.pdf",
-    abstract: "An examination of ideological apparatuses directing agro-industrial consumption paradigms and ecological fallout."
-  },
-  {
-    id: 8,
-    title: "From ‘Little Maiden’ to ‘The Witch’: Exploring the Themes of Vampirism, Witchcraft and the Female Wanderer Through a Biographical Reading of Mary Coleridge’s “The Witch”",
-    author: "Shibangi Ghose",
-    category: "GOTHIC LITERATURE & GENDER",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 69-75",
-    doi: "10.5281/zenodo.1082334",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_34.pdf",
-    abstract: "Investigating gothic tropes, nocturnal anxiety, and female rebellion in Victorian poetry."
-  },
-  {
-    id: 9,
-    title: "The Word as Weapon: Language, Power, and Black Male Representation in Morrison’s Narratives",
-    author: "Sakshi Virmani",
-    category: "AFRICAN AMERICAN LITERATURE",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 76-82",
-    doi: "10.5281/zenodo.1082337",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_37.pdf",
-    abstract: "Analyzing the linguistic power structures and racialized masculine identities in Toni Morrison's seminal texts."
-  },
-  {
-    id: 10,
-    title: "Between Nations and Narratives: Transnational Engagement and Flexible Citizenship in American Betiya",
-    author: "Kakoli Debnath and Dr. Binda Sah",
-    category: "DIASPORA & TRANSNATIONALISM",
-    volumeLabel: "Vol I, Issue III (July 2025)",
-    pages: "pp. 83-90",
-    doi: "10.5281/zenodo.1082338",
-    pdfUrl: "/Volume%20I%20Issue%20III/TLS20250103_.38.pdf",
-    abstract: "Diasporic negotiations of identity, hybridity, and parental expectations in young adult transnational literature."
+    title: "Psychoanalytic Aspects of Victor’s Urge to Create, Formation of the Monster’s Psyche, and the Society as the Mirror of the Mainstream Abrahamic Narratives’ Hierarchical Moral Binarism in Mary Shelley’s Frankenstein",
+    author: "Afat Rubayet Mondal",
+    category: "RESEARCH ARTICLE",
+    pages: "96–116",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/08_TLS_Vol_II_Issue_I_Paper_5_Afat_Rubayet_Mondal.pdf"
   }
 ];
 
@@ -151,11 +89,11 @@ const CurrentIssue = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [articles, setArticles] = useState(defaultIssueArticles);
   const [issueInfo, setIssueInfo] = useState({
-    title: "Volume I, Issue III (July, 2025)",
-    date: "July, 2025",
-    volume: "Volume I",
-    issue: "Issue III",
-    coverImg: "/annousments/image2.png",
+    title: "Volume II | Issue I (2026)",
+    date: "2026",
+    volume: "Volume II",
+    issue: "Issue I",
+    coverImg: "/annousments/volume2_issue1.jpg",
     description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities."
   });
   const [activePdfViewer, setActivePdfViewer] = useState(null);

@@ -12,6 +12,7 @@ import {
   FaExternalLinkAlt,
   FaSearch,
   FaCalendarAlt,
+  FaUser,
   FaUserEdit,
   FaCheckCircle,
   FaPrint,
@@ -23,6 +24,7 @@ import {
   FaChevronLeft,
   FaChevronRight,
   FaExpandAlt,
+  FaEye,
   FaTimes,
   FaDownload,
   FaQrcode,
@@ -289,6 +291,15 @@ const defaultPreviousIssues = [
     coverImg: "/annousments/image copy.png",
     description: "Featuring peer-reviewed scholarship across modern cultural hermeneutics, socio-environmental dynamics, and medical humanities.",
     link: "/archive?issue=vol-1-iss-2"
+  },
+  {
+    id: "vol-1-iss-3",
+    volume: "Volume I Issue III (July, 2025)",
+    date: "July, 2025",
+    status: "ARCHIVED ISSUE",
+    coverImg: "/annousments/image2.png",
+    description: "Cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
+    link: "/archive?issue=vol-1-iss-3"
   }
 ];
 
@@ -308,11 +319,75 @@ const formatTitle = (str) => {
   return trimmed;
 };
 
+const vol2Articles = [
+  {
+    id: 1,
+    title: "Editorial: The Ordinary Life of Violence",
+    author: "Dr Aritra Banerjee",
+    category: "EDITORIAL",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "1–2",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/03_TLS_Vol_II_Issue_I_Editorial_Dr_Aritra_Banerjee.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  },
+  {
+    id: 2,
+    title: "Inaudible Trauma: A Silent Tool of Violence in Saratchandra Chattopadhyay’s Arakshaneeya",
+    author: "Keya Sadhukhan",
+    category: "RESEARCH ARTICLE",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "3–22",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/04_TLS_Vol_II_Issue_I_Paper_1_Keya_Sadhukhan.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  },
+  {
+    id: 3,
+    title: "Bodies on Loan: Discipline, Appropriation, and Resistance in Barbie’s Princess and Fairy Narratives",
+    author: "Wrinita Sarkar",
+    category: "RESEARCH ARTICLE",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "23–47",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/05_TLS_Vol_II_Issue_I_Paper_2_Wrinita_Sarkar.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  },
+  {
+    id: 4,
+    title: "Ritualising Violence: The Social Production of Trauma in The Lottery and The Ones Who Walk Away from Omelas",
+    author: "Soham Laha",
+    category: "RESEARCH ARTICLE",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "48–74",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/06_TLS_Vol_II_Issue_I_Paper_3_Soham_Laha.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  },
+  {
+    id: 5,
+    title: "Gendered Honour, Ritualised Violence, and Collective Complicity in Gabriel García Márquez’s Chronicle of a Death Foretold",
+    author: "Anushka Bose",
+    category: "RESEARCH ARTICLE",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "75–95",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/07_TLS_Vol_II_Issue_I_Paper_4_Anushka_Bose.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  },
+  {
+    id: 6,
+    title: "Psychoanalytic Aspects of Victor’s Urge to Create, Formation of the Monster’s Psyche, and the Society as the Mirror of the Mainstream Abrahamic Narratives’ Hierarchical Moral Binarism in Mary Shelley’s Frankenstein",
+    author: "Afat Rubayet Mondal",
+    category: "RESEARCH ARTICLE",
+    issueTag: "Vol II, Issue I (2026)",
+    pages: "96–116",
+    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/08_TLS_Vol_II_Issue_I_Paper_5_Afat_Rubayet_Mondal.pdf",
+    coverImg: "/annousments/volume2_issue1.jpg"
+  }
+];
+
 const Home = () => {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [activeModalPoster, setActiveModalPoster] = useState(null);
+  const [activePdfArticle, setActivePdfArticle] = useState(null);
   const [activePdfViewer, setActivePdfViewer] = useState(null);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [pendingPdfItem, setPendingPdfItem] = useState(null);
@@ -330,15 +405,15 @@ const Home = () => {
   };
 
   // Live Database States
-  const [liveArticles, setLiveArticles] = useState(defaultArticles);
+  const [liveArticles, setLiveArticles] = useState(vol2Articles);
   const [currentIssueInfo, setCurrentIssueInfo] = useState({
-    title: "Volume I, Issue III (July, 2025)",
-    volume: "Volume I",
-    issue: "Issue III",
-    date: "July, 2025",
+    title: "Volume II | Issue I",
+    volume: "Volume II",
+    issue: "Issue I",
+    date: "2026",
     description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
-    coverImg: "/annousments/image2.png",
-    articlesCount: 10
+    coverImg: "/annousments/volume2_issue1.jpg",
+    articlesCount: 6
   });
   const [previousIssuesList, setPreviousIssuesList] = useState(defaultPreviousIssues);
 
@@ -511,17 +586,17 @@ const Home = () => {
           <div className="lg:col-span-4 xl:col-span-4 relative flex items-center justify-center">
             <div 
               onClick={() => setActiveModalPoster({
-                src: currentPaper.coverImg || "/annousments/image2.png",
-                title: `The Literary Scientist — ${currentPaper.volume}`,
-                subtitle: `Cover Artwork • Featured: ${currentPaper.author}`,
-                downloadName: `The_Literary_Scientist_Paper_${currentPaper.id}_Cover.png`,
+                src: "/annousments/volume2_issue1.jpg",
+                title: `The Literary Scientist — Volume II | Issue I`,
+                subtitle: `Official Issue Cover Artwork • ISSN: 3048-7366 (ONLINE)`,
+                downloadName: `The_Literary_Scientist_Volume_II_Issue_I_Cover.jpg`,
                 pdfLink: currentPaper.pdfUrl
               })}
               className="relative group cursor-pointer w-full max-w-[220px] sm:max-w-[240px] lg:max-w-[260px] h-[230px] sm:h-[260px] lg:h-[290px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/15 bg-[#12151A] flex items-center justify-center transform transition-transform duration-300 hover:scale-[1.02]"
             >
               <img
-                src={currentPaper.coverImg || "/annousments/image2.png"}
-                alt={`Cover for ${currentPaper.title}`}
+                src="/annousments/volume2_issue1.jpg"
+                alt={`Cover for Volume II | Issue I`}
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 loading="eager"
               />
@@ -866,7 +941,7 @@ const Home = () => {
 
       {/* 4. CALL FOR CONTRIBUTIONS */}
       <AnimatedSection animation="fade-up" delay={100}>
-      <section className="max-w-6xl mx-auto px-4 py-10 w-full">
+      <section className="hidden max-w-6xl mx-auto px-4 py-10 w-full">
         <div className="bg-[#1E2530] text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl border border-gray-700/60 relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -975,30 +1050,27 @@ const Home = () => {
       </section>
       </AnimatedSection>
 
-      {/* 5. LATEST PUBLISHED ISSUE & TABLE OF CONTENTS */}
+      {/* 5. LATEST PUBLISHED ISSUE (VOLUME II | ISSUE I) */}
       <AnimatedSection animation="fade-up" delay={100}>
       <section id="current-issue" className="max-w-6xl mx-auto px-4 py-8 w-full">
-        
-        {/* Issue Showcase Header Banner with Cover Art */}
-        <div className="bg-white border border-[#EBE6DE] rounded-3xl p-6 sm:p-8 md:p-10 mb-10 shadow-sm">
+        <div className="bg-white border border-[#EBE6DE] rounded-3xl p-6 sm:p-8 md:p-10 mb-6 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            
             {/* Issue Cover Art */}
             <div className="md:col-span-4 lg:col-span-3 flex justify-center">
               <div
                 onClick={() => setActiveModalPoster({
-                  src: currentIssueInfo?.coverImg || "/annousments/image2.png",
-                  title: `The Literary Scientist — ${currentIssueInfo?.title || 'Volume I, Issue III (July, 2025)'}`,
+                  src: currentIssueInfo?.coverImg || "/annousments/volume2_issue1.jpg",
+                  title: `The Literary Scientist — ${currentIssueInfo?.title || 'Volume II | Issue I'}`,
                   subtitle: `Official Issue Cover Artwork • ISSN: 3048-7366 (ONLINE)`,
-                  downloadName: "The_Literary_Scientist_Current_Cover.png",
+                  downloadName: "The_Literary_Scientist_Volume_II_Issue_I_Cover.jpg",
                   pdfLink: liveArticles[0]?.pdfUrl || null
                 })}
                 className="relative group cursor-pointer w-full max-w-[210px] rounded-2xl overflow-hidden shadow-md border border-[#E5E0D8] hover:border-[#8E7C68] transform transition-all duration-300 hover:scale-[1.03] bg-white p-1.5"
               >
                 <div className="rounded-xl overflow-hidden bg-white relative">
                   <img
-                    src={currentIssueInfo?.coverImg || "/annousments/image2.png"}
-                    alt={`${currentIssueInfo?.title || 'Current Issue'} Cover`}
+                    src={currentIssueInfo?.coverImg || "/annousments/volume2_issue1.jpg"}
+                    alt={`${currentIssueInfo?.title || 'Volume II | Issue I'} Cover`}
                     className="w-full h-auto max-h-[290px] object-contain block mx-auto"
                     loading="lazy"
                   />
@@ -1009,172 +1081,123 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Issue Details & Metadata */}
-            <div className="md:col-span-8 lg:col-span-9 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 bg-[#1E2530] text-white text-[11px] font-bold uppercase tracking-wider rounded-full">
+            {/* Issue Summary & Meta */}
+            <div className="md:col-span-8 lg:col-span-9 text-center md:text-left">
+              <div className="inline-flex flex-wrap items-center gap-2 mb-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#1E2530] text-white rounded-full text-[11px] font-bold uppercase tracking-wider">
+                  <FaCalendarAlt className="text-[10px]" />
                   LATEST PUBLISHED ISSUE
                 </span>
-                <span className="px-3 py-1 bg-[#FAF7F2] text-[#8E7C68] border border-[#E5E0D8] text-xs font-semibold rounded-full flex items-center gap-1.5">
-                  <FaCalendarAlt className="text-xs" /> {currentIssueInfo?.date || 'July, 2025'}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF7F2] text-[#4A4F55] border border-[#E5E0D8] rounded-full text-[11px] font-bold">
+                  {currentIssueInfo?.date || '2026'}
                 </span>
-                <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold rounded-full flex items-center gap-1.5">
-                  <FaCheckCircle className="text-xs text-emerald-600" /> {currentIssueInfo?.articlesCount || liveArticles.length} Articles Published
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[11px] font-bold">
+                  {currentIssueInfo?.articlesCount || 6} Articles Published
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E2530] font-serif leading-tight">
-                {currentIssueInfo?.title || 'Volume I, Issue III (July, 2025)'}
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#1E2530] mb-3 leading-tight">
+                {currentIssueInfo?.title || 'Volume II | Issue I'}
               </h2>
 
-              <p className="text-sm sm:text-base text-[#5C5446] leading-relaxed font-serif">
+              <p className="text-[#4A4F55] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                 {currentIssueInfo?.description || 'This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.'}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
                 <button
-                  type="button"
                   onClick={() => setActiveModalPoster({
-                    src: currentIssueInfo?.coverImg || "/annousments/image2.png",
-                    title: `The Literary Scientist — ${currentIssueInfo?.title || 'Current Issue'}`,
+                    src: currentIssueInfo?.coverImg || "/annousments/volume2_issue1.jpg",
+                    title: `The Literary Scientist — ${currentIssueInfo?.title || 'Volume II | Issue I'}`,
                     subtitle: `Official Issue Cover Artwork • ISSN: 3048-7366 (ONLINE)`,
-                    downloadName: "The_Literary_Scientist_Current_Cover.png",
-                    pdfLink: liveArticles[0]?.pdfUrl || null
+                    downloadName: "The_Literary_Scientist_Volume_II_Issue_I_Cover.jpg",
+                    pdfLink: vol2Articles[0]?.pdfUrl || null
                   })}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#FAF7F2] hover:bg-[#EFE9DF] text-[#1E2530] border border-[#E5E0D8] rounded-lg text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FAF7F2] hover:bg-[#EFEAE1] text-[#1E2530] border border-[#E5E0D8] text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer"
                 >
-                  <FaQrcode className="text-[#8E7C68]" /> View Cover & Details
+                  <FaEye className="text-xs text-[#8E7C68]" /> View Cover &amp; Details
                 </button>
-
                 <a
                   href="#articles-list"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#1E2530] hover:bg-[#2C384A] text-white rounded-lg text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1E2530] hover:bg-[#323C4B] text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-all"
                 >
-                  <FaBookOpen /> Jump to Articles ({filteredArticles.length})
+                  <FaBookOpen className="text-xs" /> Jump to Articles ({vol2Articles.length})
                 </a>
               </div>
             </div>
-
           </div>
         </div>
 
-        {/* Search & Filter Header */}
-        <div id="articles-list" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4">
+        {/* Section Header for Table of Contents */}
+        <div id="articles-list" className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-[#EBE6DE] gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[#8E7C68] font-bold text-xs uppercase tracking-widest mb-1.5">
+            <div className="inline-flex items-center gap-2 text-[#8E7C68] font-bold text-xs uppercase tracking-widest mb-1.5">
               <FaBookOpen className="text-xs" /> TABLE OF CONTENTS
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1E2530] font-serif">
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E2530]">
               Published Research Articles
             </h3>
-            <p className="text-[#5C5446] text-xs sm:text-sm mt-1 font-serif">
+            <p className="text-[#5F646D] text-sm mt-1">
               Select any paper below to view full details and download the peer-reviewed PDF manuscript.
             </p>
-          </div>
-
-          {/* Quick Search in Current Issue */}
-          <div className="w-full md:w-80">
-            <div className="relative">
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search articles, authors, DOI..."
-                className="w-full pl-9 pr-4 py-2 bg-white border border-[#E5E0D8] rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#8E7C68] focus:ring-1 focus:ring-[#8E7C68] shadow-xs"
-              />
-              <FaSearch className="absolute left-3 top-3 text-gray-400 text-xs" />
-            </div>
           </div>
         </div>
 
         {/* Articles List Grid */}
-        <div className="space-y-4 mb-10">
-          {filteredArticles.length === 0 ? (
-            <div className="bg-white p-12 rounded-2xl text-center border border-[#E5E0D8] text-[#5C5446]">
-              <p className="font-semibold text-lg">No articles found matching "{searchTerm}"</p>
-              <button
-                onClick={() => setSearchTerm('')}
-                className="mt-3 text-sm text-[#8E7C68] underline hover:text-[#2C2C2C] cursor-pointer"
-              >
-                Clear Search
-              </button>
-            </div>
-          ) : (
-            filteredArticles.map((article, index) => (
-              <article
-                key={article.id || index}
-                className="bg-white border border-[#EBE6DE] hover:border-[#8E7C68]/60 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 group flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
-              >
-                <div className="flex items-start gap-4 flex-grow">
-                  {/* Article index pill */}
-                  <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#FAF7F2] border border-[#E5E0D8] text-[#8E7C68] font-bold text-xs flex items-center justify-center font-mono">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+        <div className="space-y-4">
+          {vol2Articles.map((art, idx) => (
+            <article
+              key={art.id}
+              className="group bg-white border border-[#EBE6DE] hover:border-[#C9BFB0] rounded-2xl p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6"
+            >
+              <div className="flex items-start gap-4 sm:gap-5 flex-1">
+                <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E5E0D8] text-[#8E7C68] font-serif font-bold text-base items-center justify-center group-hover:bg-[#1E2530] group-hover:text-white group-hover:border-[#1E2530] transition-colors">
+                  {String(idx + 1).padStart(2, '0')}
+                </div>
 
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded bg-[#FAF7F2] text-[#8E7C68] border border-[#EFE9DF]">
-                        {article.category}
-                      </span>
-                      <span className="text-[11px] text-gray-500 font-medium">
-                        {article.volumeLabel || currentIssueInfo?.title || "Vol I, Issue III (July 2025)"}
-                      </span>
-                    </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="sm:hidden inline-block px-2 py-0.5 bg-[#FAF7F2] border border-[#E5E0D8] text-[#8E7C68] rounded text-[10px] font-bold">
+                      #{String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E7C68]">
+                      {art.category}
+                    </span>
+                    <span className="text-[#D4CBC0] text-xs">•</span>
+                    <span className="text-[11px] font-medium text-[#5F646D]">
+                      {art.issueTag}
+                    </span>
+                  </div>
 
-                    <h3 
-                      onClick={() => article.pdfUrl && setActivePdfViewer({
-                        url: article.pdfUrl,
-                        title: formatTitle(article.title),
-                        author: article.author,
-                        category: article.category,
-                        pages: article.pages,
-                        doi: article.doi
-                      })}
-                      className={`text-base sm:text-lg font-bold text-[#1E2530] leading-snug font-serif ${article.pdfUrl ? 'cursor-pointer hover:text-[#8E7C68]' : ''} transition-colors`}
-                      title={article.pdfUrl ? "Click to read full PDF paper online" : article.title}
-                    >
-                      {formatTitle(article.title)}
-                    </h3>
+                  <h4
+                    onClick={() => setActivePdfArticle(art)}
+                    className="text-base sm:text-lg font-serif font-bold text-[#1E2530] group-hover:text-[#8E7C68] transition-colors leading-snug cursor-pointer mb-2"
+                  >
+                    {art.title}
+                  </h4>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#5C5446]">
-                      <span className="font-semibold flex items-center gap-1.5 text-[#2C2C2C]">
-                        <FaUserEdit className="text-[#8E7C68]" /> {article.author}
-                      </span>
-                      {article.pages && (
-                        <span className="text-xs text-gray-400 font-mono">
-                          • {article.pages}
-                        </span>
-                      )}
-                      {article.doi && (
-                        <span className="text-xs text-[#8E7C68] font-mono hidden sm:inline">
-                          • DOI: {article.doi}
-                        </span>
-                      )}
-                    </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4A4F55]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#1E2530]">
+                      <FaUser className="text-[#8E7C68] text-[10px]" />
+                      {art.author}
+                    </span>
+                    <span className="text-[#D4CBC0]">•</span>
+                    <span className="text-[#5F646D]">pp. {art.pages}</span>
                   </div>
                 </div>
+              </div>
 
-                {/* Read Article In-Browser Action */}
-                <div className="flex-shrink-0 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#F0EBE1] flex items-center gap-2 justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setActivePdfViewer({
-                      url: article.pdfUrl,
-                      title: formatTitle(article.title),
-                      author: article.author,
-                      category: article.category,
-                      pages: article.pages,
-                      doi: article.doi
-                    })}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FAF7F2] hover:bg-[#1E2530] text-[#1E2530] hover:text-white border border-[#E5E0D8] hover:border-[#1E2530] rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer group/btn"
-                  >
-                    <FaBookOpen className="text-[#8E7C68] group-hover/btn:text-white text-xs transition-colors" />
-                    <span>Read Article</span>
-                  </button>
-                </div>
-              </article>
-            ))
-          )}
+              <div className="flex-shrink-0 flex items-center gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#F0EDE6]">
+                <button
+                  onClick={() => setActivePdfArticle(art)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF7F2] hover:bg-[#1E2530] text-[#1E2530] hover:text-white border border-[#E5E0D8] hover:border-[#1E2530] rounded-xl text-xs font-bold transition-all cursor-pointer group/btn"
+                >
+                  <FaBookOpen className="text-[#8E7C68] group-hover/btn:text-white text-xs transition-colors" />
+                  <span>Read Article</span>
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
       </AnimatedSection>
@@ -1707,6 +1730,55 @@ const Home = () => {
           </div>
         );
       })()}
+
+      {/* In-Page Article PDF Reader Modal */}
+      {activePdfArticle && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setActivePdfArticle(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden border border-[#E5E0D8]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 bg-[#1E2530] text-white flex items-center justify-between gap-4 shrink-0">
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold">
+                  {activePdfArticle.category} • {activePdfArticle.issueTag} • pp. {activePdfArticle.pages}
+                </p>
+                <h3 className="text-sm sm:text-base font-serif font-bold truncate">
+                  {activePdfArticle.title}
+                </h3>
+                <p className="text-xs text-gray-300 truncate">{activePdfArticle.author}</p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={activePdfArticle.pdfUrl}
+                  download
+                  className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#D4AF37] hover:bg-[#C49D27] text-[#1E2530] rounded-lg text-xs font-bold transition-all"
+                >
+                  <FaDownload className="text-xs" /> Download PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActivePdfArticle(null)}
+                  className="p-2 text-gray-300 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                  aria-label="Close PDF Reader"
+                >
+                  <FaTimes className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-[#12151A] min-h-0">
+              <iframe
+                src={`${activePdfArticle.pdfUrl}#toolbar=1&navpanes=0&scrollbar=1`}
+                title={activePdfArticle.title}
+                className="w-full h-full border-0 bg-white"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

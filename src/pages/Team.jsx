@@ -35,6 +35,9 @@ const Team = () => {
   const assistantEditors = teamMembers.filter((m) =>
     Array.isArray(m.category) ? m.category.includes('assistant') : m.category === 'assistant'
   );
+  const interns = teamMembers.filter((m) =>
+    Array.isArray(m.category) ? m.category.includes('intern') : m.category === 'intern'
+  );
   const technicalTeam = teamMembers.filter((m) =>
     Array.isArray(m.category) ? m.category.includes('technical') : m.category === 'technical'
   );
@@ -271,13 +274,34 @@ const Team = () => {
                       <FaFeatherAlt className="text-[#8E7C68] text-xl" /> Assistant Editors
                     </h2>
                   </div>
-                  <span className="text-xs font-semibold text-gray-500">2 Members</span>
+                  <span className="text-xs font-semibold text-gray-500">{assistantEditors.length} {assistantEditors.length === 1 ? 'Member' : 'Members'}</span>
                 </div>
               </AnimatedSection>
 
               <AnimatedSection animation="fade-up" delay={200}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div className={`grid grid-cols-1 ${assistantEditors.length === 1 ? 'max-w-md' : 'md:grid-cols-2 max-w-4xl'} gap-8 mx-auto`}>
                   {assistantEditors.map((m) => renderMemberCard(m, 'assistant'))}
+                </div>
+              </AnimatedSection>
+            </div>
+
+            {/* 5. Intern Section */}
+            <div className="space-y-8">
+              <AnimatedSection animation="fade-up" delay={100}>
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E0D8]">
+                  <div>
+                    <span className="text-xs font-bold text-[#8E7C68] uppercase tracking-wider block">Editorial &amp; Research Support</span>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#1E2530] font-serif flex items-center gap-2">
+                      <FaBookOpen className="text-[#8E7C68] text-xl" /> Intern
+                    </h2>
+                  </div>
+                  <span className="text-xs font-semibold text-gray-500">{interns.length} {interns.length === 1 ? 'Member' : 'Members'}</span>
+                </div>
+              </AnimatedSection>
+
+              <AnimatedSection animation="fade-up" delay={200}>
+                <div className={`grid grid-cols-1 ${interns.length === 1 ? 'max-w-md' : 'md:grid-cols-2 max-w-4xl'} gap-8 mx-auto`}>
+                  {interns.map((m) => renderMemberCard(m, 'intern'))}
                 </div>
               </AnimatedSection>
             </div>

@@ -149,6 +149,7 @@ const Footer = () => {
             <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
             <li><Link to="/terms-of-use" className="hover:text-white transition-colors">Terms of Use</Link></li>
             <li><Link to="/accessibility" className="hover:text-white transition-colors">Accessibility Statement</Link></li>
+            <li><a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-[#D4AF37] text-gray-400 font-mono transition-colors">XML Sitemap</a></li>
           </ul>
         </div>
       </div>

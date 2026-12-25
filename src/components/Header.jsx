@@ -228,7 +228,7 @@ const Header = () => {
                   }`}
                 >
                   <FaBookOpen className="text-[#9E8B75] text-xs" />
-                  <span>Current Issue (Vol I, Iss III)</span>
+                  <span>Current Issue (Vol II, Iss I)</span>
                 </Link>
                 <Link 
                   to="/issues" 
@@ -567,7 +567,7 @@ const Header = () => {
               </button>
               {openMobileDropdown === 'articles' && (
                 <div className="p-2 bg-white flex flex-col space-y-1 border-t border-[#E5DFD4]">
-                  <Link to="/current-issue" className="p-2 text-xs font-semibold text-[#5A5043] hover:text-[#1C2024] hover:bg-[#FAF7F2] rounded-lg" onClick={closeMobileMenu}>Current Issue (Vol I, Iss III)</Link>
+                  <Link to="/current-issue" className="p-2 text-xs font-semibold text-[#5A5043] hover:text-[#1C2024] hover:bg-[#FAF7F2] rounded-lg" onClick={closeMobileMenu}>Current Issue (Vol II, Iss I)</Link>
                   <Link to="/issues" className="p-2 text-xs font-semibold text-[#5A5043] hover:text-[#1C2024] hover:bg-[#FAF7F2] rounded-lg" onClick={closeMobileMenu}>All Articles & Directory</Link>
                   <Link to="/archive" className="p-2 text-xs font-semibold text-[#5A5043] hover:text-[#1C2024] hover:bg-[#FAF7F2] rounded-lg" onClick={closeMobileMenu}>Archived Volumes</Link>
                   <Link to="/special-collections" className="p-2 text-xs font-semibold text-[#5A5043] hover:text-[#1C2024] hover:bg-[#FAF7F2] rounded-lg" onClick={closeMobileMenu}>Special Collections</Link>

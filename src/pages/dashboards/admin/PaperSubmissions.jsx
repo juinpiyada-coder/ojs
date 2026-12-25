@@ -18,9 +18,11 @@ import {
   FaLayerGroup,
   FaHistory,
   FaPlusCircle,
-  FaFileAlt
+  FaFileAlt,
+  FaExternalLinkAlt
 } from 'react-icons/fa';
 import AutoAssignRedactorModal from '../../../components/AutoAssignRedactorModal';
+import ReviewerAssignmentForm from '../../../components/ReviewerAssignmentForm';
 import Pagination from '../../../components/Pagination';
 
 const ITEMS_PER_PAGE = 10;
@@ -52,6 +54,7 @@ const PaperSubmissions = () => {
   const [users, setUsers] = useState([]);
   const [volumes, setVolumes] = useState([]);
   const [issues, setIssues] = useState([]);
+  const [approvedReviewers, setApprovedReviewers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Search & Filter
@@ -90,7 +93,15 @@ const PaperSubmissions = () => {
     doi: '',
     page_range: '',
     reviewer_user_id: '',
+    reviewer_role: 'Primary Reviewer',
+    assignment_date: new Date().toISOString().split('T')[0],
     review_due_date: '',
+    review_type: 'Double-blind',
+    conflict_of_interest_confirmed: true,
+    confidentiality_confirmed: true,
+    additional_instructions: '',
+    send_email_invitation: true,
+    attach_manuscript_files: true,
     copyeditFile: null
   });
   const [workflowLoading, setWorkflowLoading] = useState(false);
@@ -108,16 +119,18 @@ const PaperSubmissions = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [articlesData, usersData, volumesData, issuesData] = await Promise.all([
+      const [articlesData, usersData, volumesData, issuesData, profilesRes] = await Promise.all([
         apiFetch('/articles'),
         apiFetch('/users'),
         apiFetch('/volumes?with_issues=true'),
-        apiFetch('/issues')
+        apiFetch('/issues'),
+        apiFetch('/reviewer-profiles?status=approved').catch(() => ({ data: [] }))
       ]);
       setArticles(articlesData.data || []);
       setUsers(usersData.data || []);
       setVolumes(volumesData.data || []);
       setIssues(issuesData.data || []);
+      setApprovedReviewers(profilesRes?.data || []);
     } catch (err) {
       toast.error('Failed to load data: ' + err.message);
     } finally {
@@ -154,6 +167,16 @@ const PaperSubmissions = () => {
         status: article.status || 'submitted',
         doi: article.doi || ''
       });
+    } else if (/\.(docx?|rtf|odt)(\?|$)/i.test(viewingDocUrl)) {
+      return (
+        <div className="w-full h-full flex flex-col bg-slate-900">
+          <iframe
+            src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(viewingDocUrl)}`}
+            title="Office Document Viewer"
+            className="w-full h-full border-0 bg-white"
+          />
+        </div>
+      );
     } else {
       setIsEditing(false);
       setFormData({
@@ -239,7 +262,17 @@ const PaperSubmissions = () => {
           body: payload
         });
         toast.success('Submission updated successfully!');
-      } else {
+      } else if (/\.(docx?|rtf|odt)(\?|$)/i.test(viewingDocUrl)) {
+      return (
+        <div className="w-full h-full flex flex-col bg-slate-900">
+          <iframe
+            src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(viewingDocUrl)}`}
+            title="Office Document Viewer"
+            className="w-full h-full border-0 bg-white"
+          />
+        </div>
+      );
+    } else {
         await apiFetch('/articles', {
           method: 'POST',
           body: payload
@@ -270,7 +303,15 @@ const PaperSubmissions = () => {
       doi: article.doi || '',
       page_range: article.page_range || '',
       reviewer_user_id: '',
+      reviewer_role: 'Primary Reviewer',
+      assignment_date: new Date().toISOString().split('T')[0],
       review_due_date: '',
+      review_type: 'Double-blind',
+      conflict_of_interest_confirmed: true,
+      confidentiality_confirmed: true,
+      additional_instructions: '',
+      send_email_invitation: true,
+      attach_manuscript_files: true,
       copyeditFile: null
     });
   };
@@ -316,18 +357,29 @@ const PaperSubmissions = () => {
         body: payload
       });
 
-      // 3. Assign Reviewer if selected
+      // 3. Assign Reviewer if selected with JournalOS Specification Workflow
       if (workflowData.reviewer_user_id) {
         await apiFetch('/reviews', {
           method: 'POST',
           body: {
             article_id: managingArticle.article_id,
             reviewer_user_id: parseInt(workflowData.reviewer_user_id),
+            reviewer_role: workflowData.reviewer_role || 'Primary Reviewer',
+            assignment_date: workflowData.assignment_date || new Date().toISOString().split('T')[0],
             due_date: workflowData.review_due_date || null,
+            review_type: workflowData.review_type || 'Double-blind',
+            conflict_of_interest_confirmed: workflowData.conflict_of_interest_confirmed ? 1 : 0,
+            confidentiality_confirmed: workflowData.confidentiality_confirmed ? 1 : 0,
+            additional_instructions: workflowData.additional_instructions || null,
+            send_email_invitation: workflowData.send_email_invitation ? 1 : 0,
+            attach_manuscript_files: workflowData.attach_manuscript_files ? 1 : 0,
+            assigned_by: user.user_id || 1,
+            invitation_status: 'Pending',
+            review_status: 'Not Started',
             status: 'assigned'
           }
         });
-        toast.success('Peer reviewer assigned successfully!');
+        toast.success(`Peer reviewer assigned with Pending invitation sent!`);
       }
 
       toast.success('Paper status, editor, and review assignments updated!');
@@ -378,23 +430,77 @@ const PaperSubmissions = () => {
     return clean.endsWith('.pdf') || url.toLowerCase().includes('.pdf') || url.includes('/stream') || url.includes('/docs/');
   };
 
+  const PdfPreviewFrame = ({ url }) => {
+    const [frameSrc, setFrameSrc] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      let active = true;
+      let objectUrl = null;
+      setLoading(true);
+
+      fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error('Fetch failed');
+          return res.blob();
+        })
+        .then((blob) => {
+          if (!active) return;
+          objectUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+          setFrameSrc(`${objectUrl}#toolbar=1&navpanes=0&scrollbar=1`);
+          setLoading(false);
+        })
+        .catch(() => {
+          if (!active) return;
+          // Fallback to Google Docs Viewer if CORS or X-Frame-Options blocks direct embedding
+          setFrameSrc(`https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`);
+          setLoading(false);
+        });
+
+      return () => {
+        active = false;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      };
+    }, [url]);
+
+    if (loading) {
+      return (
+        <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-300 text-sm">
+          Loading PDF preview...
+        </div>
+      );
+    }
+
+    return (
+      <div className="w-full h-full flex flex-col bg-slate-900">
+        <iframe
+          src={frameSrc}
+          title="Document Viewer"
+          className="w-full h-full border-0 bg-white"
+        />
+      </div>
+    );
+  };
+
   const renderFileViewer = () => {
     if (!viewingDocUrl) return null;
     
     if (isPdfDoc(viewingDocUrl)) {
-      return (
-        <div className="w-full h-full flex flex-col bg-slate-900">
-          <iframe 
-            src={`${viewingDocUrl}#toolbar=1&navpanes=0&scrollbar=1`} 
-            title="Document Viewer" 
-            className="w-full h-full border-0 bg-white" 
-          />
-        </div>
-      );
+      return <PdfPreviewFrame url={viewingDocUrl} />;
     } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].some(ext => viewingDocUrl.toLowerCase().includes(`.${ext}`))) {
       return (
         <div className="w-full h-full flex items-center justify-center p-4 bg-slate-900/90">
           <img src={viewingDocUrl} alt="Document" className="max-w-full max-h-full object-contain shadow-2xl rounded-lg border border-slate-700" />
+        </div>
+      );
+    } else if (/\.(docx?|rtf|odt)(\?|$)/i.test(viewingDocUrl)) {
+      return (
+        <div className="w-full h-full flex flex-col bg-slate-900">
+          <iframe
+            src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(viewingDocUrl)}`}
+            title="Office Document Viewer"
+            className="w-full h-full border-0 bg-white"
+          />
         </div>
       );
     } else {
@@ -592,34 +698,36 @@ const PaperSubmissions = () => {
           <table className="w-full text-left text-xs table-auto">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                <th className="px-3 py-3 font-bold text-slate-600 uppercase tracking-wider w-8 text-center">#</th>
-                <th className="px-3 py-3 font-bold text-slate-600 uppercase tracking-wider">Title & Topics</th>
-                <th className="px-3 py-3 font-bold text-slate-600 uppercase tracking-wider">Author</th>
-                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">Editor</th>
-                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">Reviewer(s)</th>
-                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">Issue</th>
-                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">PDF</th>
-                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">Status</th>
-                <th className="px-3 py-3 font-bold text-slate-600 uppercase tracking-wider text-center">Actions</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider w-8 text-center whitespace-nowrap">#</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">Title &amp; Topics</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">Author</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">Department</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">Position &amp; Domain</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">Editor</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">Reviewer(s)</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">Issue</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">PDF</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">Status</th>
+                <th className="px-2 py-3 font-bold text-slate-600 uppercase tracking-wider text-center whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan="9" className="py-12 text-center text-slate-500">Loading submissions...</td>
+                  <td colSpan="11" className="py-12 text-center text-slate-500">Loading submissions...</td>
                 </tr>
               ) : filteredArticles.length === 0 ? (
                 <tr>
-                  <td colSpan="9" className="py-12 text-center text-slate-400 italic">No submissions matching filter criteria.</td>
+                  <td colSpan="11" className="py-12 text-center text-slate-400 italic">No submissions matching filter criteria.</td>
                 </tr>
               ) : (
                 paginatedArticles.map((article, rIdx) => {
                   const pdfUrl = article.published_url || article.manuscript_url || article.anonymous_pdf_url;
                   return (
                     <tr key={article.article_id} className={`hover:bg-slate-50 transition-colors ${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}`}>
-                      <td className="px-3 py-3 font-bold text-slate-500 text-center">{(currentPage - 1) * ITEMS_PER_PAGE + rIdx + 1}</td>
-                      <td className="px-3 py-3">
-                        <div className="flex items-start gap-1.5 max-w-sm xl:max-w-md">
+                      <td className="px-2 py-3 font-bold text-slate-500 text-center">{(currentPage - 1) * ITEMS_PER_PAGE + rIdx + 1}</td>
+                      <td className="px-2 py-3">
+                        <div className="flex items-start gap-1.5 max-w-[220px] xl:max-w-[260px]">
                           <span className="font-mono font-bold text-[10px] text-slate-500 bg-slate-100 px-1 py-0.2 rounded border border-slate-200 shrink-0 mt-0.5">#{article.article_id}</span>
                           <p className="font-bold text-slate-900 line-clamp-2 text-xs leading-snug">{article.title}</p>
                         </div>
@@ -633,9 +741,34 @@ const PaperSubmissions = () => {
                           </div>
                         )}
                       </td>
-                      <td className="px-3 py-3">
-                        <p className="font-bold text-slate-800 text-xs truncate max-w-[140px]">{article.author_name || `User #${article.author_user_id}`}</p>
-                        {article.author_email && <p className="text-[10px] text-slate-500 truncate max-w-[140px]">{article.author_email}</p>}
+                      <td className="px-2 py-3">
+                        <p className="font-bold text-slate-800 text-xs truncate max-w-[125px]">{article.author_name || `User #${article.author_user_id}`}</p>
+                        {article.author_email && <p className="text-[10px] text-slate-500 truncate max-w-[125px]">{article.author_email}</p>}
+                      </td>
+                      <td className="px-2 py-3">
+                        {article.author_department ? (
+                          <p className="text-[11px] text-slate-700 font-medium truncate max-w-[120px]" title={article.author_department}>{article.author_department}</p>
+                        ) : (
+                          <span className="text-slate-400 italic text-[11px]">—</span>
+                        )}
+                      </td>
+                      <td className="px-2 py-3">
+                        {article.author_position || article.author_research_area || article.author_domains ? (
+                          <div>
+                            {article.author_position && (
+                              <span className="inline-block bg-blue-50 text-blue-900 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-200 whitespace-nowrap">
+                                {article.author_position === 'Other' ? (article.author_position_other || 'Other') : article.author_position}
+                              </span>
+                            )}
+                            {(article.author_research_area || article.author_domains) && (
+                              <p className="text-[11px] text-slate-600 font-medium mt-1 truncate max-w-[140px]" title={article.author_research_area || article.author_domains}>
+                                {article.author_research_area || article.author_domains}
+                              </p>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400 italic text-[11px]">—</span>
+                        )}
                       </td>
                       <td className="px-2 py-3 text-center">
                         {article.editor_name ? (
@@ -673,8 +806,8 @@ const PaperSubmissions = () => {
                         )}
                       </td>
                       <td className="px-2 py-3 text-center whitespace-nowrap">{getStatusBadge(article.status)}</td>
-                      <td className="px-3 py-3 text-center whitespace-nowrap">
-                        <div className="flex items-center justify-center gap-1">
+                      <td className="px-2 py-3 text-center">
+                        <div className="flex flex-wrap items-center justify-center gap-1 min-w-[130px]">
                           <button type="button" onClick={() => openModal(article)} className="px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-300 rounded text-xs font-bold cursor-pointer">Edit</button>
                           <button type="button" onClick={() => handleDelete(article.article_id)} className="px-2 py-0.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 rounded text-xs font-bold cursor-pointer">Delete</button>
                           <button type="button" onClick={() => openWorkflowModal(article)} className="px-2 py-0.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold cursor-pointer">Workflow</button>
@@ -741,87 +874,15 @@ const PaperSubmissions = () => {
                 </select>
               </div>
 
-              {/* Assign Editor */}
-              <div className="bg-amber-50/50 p-5 rounded-2xl border border-amber-200 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
-                  <FaUserShield /> Assign Managing Editor
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-amber-950 mb-1">Select Editor</label>
-                  <select
-                    value={workflowData.assigned_editor_id}
-                    onChange={(e) => setWorkflowData({ ...workflowData, assigned_editor_id: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-amber-200 rounded-xl text-xs font-medium text-gray-900 focus:outline-none focus:border-amber-500"
-                  >
-                    <option value="">-- No Assigned Editor --</option>
-                    {editorUsers.map(e => (
-                      <option key={e.user_id} value={e.user_id}>
-                        {e.display_name} ({e.email}) [{e.role_name}]
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Assign Peer Reviewers */}
-              <div className="bg-blue-50/50 p-5 rounded-2xl border border-blue-200 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-900">
-                  <FaShieldAlt /> Assign Peer Reviewers
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-blue-950 mb-1">Select Reviewer</label>
-                    <select
-                      value={workflowData.reviewer_user_id}
-                      onChange={(e) => setWorkflowData({ ...workflowData, reviewer_user_id: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-white border border-blue-200 rounded-xl text-xs font-medium text-gray-900 focus:outline-none focus:border-blue-500"
-                    >
-                      <option value="">-- No New Reviewer --</option>
-                      {reviewerUsers.map(r => (
-                        <option key={r.user_id} value={r.user_id}>
-                          {r.display_name} ({r.email}) [{r.role_name}]
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-blue-950 mb-1">Review Due Date</label>
-                    <input
-                      type="date"
-                      value={workflowData.review_due_date}
-                      onChange={(e) => setWorkflowData({ ...workflowData, review_due_date: e.target.value })}
-                      className="w-full px-4 py-2 bg-white border border-blue-200 rounded-xl text-xs text-gray-900"
-                    />
-                  </div>
-                </div>
-
-                {/* Currently Assigned Reviewers */}
-                {managingArticle.reviews && managingArticle.reviews.length > 0 && (
-                  <div className="pt-2 border-t border-blue-200 space-y-2">
-                    <span className="text-xs font-bold text-blue-950">Currently Assigned Reviewers:</span>
-                    {managingArticle.reviews.map((rev, idx) => (
-                      <div key={idx} className="bg-white p-3 rounded-xl border border-blue-100 text-xs flex justify-between items-center">
-                        <div>
-                          <strong className="text-blue-900">{rev.reviewer_name}</strong>
-                          <span className="text-gray-500 ml-2">Status: {rev.status}</span>
-                          <span className="font-bold uppercase text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded ml-2">
-                            {rev.recommendation}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteReview(rev.review_id)}
-                          className="text-red-500 hover:text-red-700 font-bold text-xs"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Reviewer Assignment Form Specification */}
+              <ReviewerAssignmentForm
+                article={managingArticle}
+                reviewers={approvedReviewers.length > 0 ? approvedReviewers : reviewerUsers}
+                formData={workflowData}
+                setFormData={setWorkflowData}
+                currentReviews={managingArticle.reviews || []}
+                onDeleteReview={handleDeleteReview}
+              />
 
               {/* Editorial Notes / Author Instructions */}
               <div>
@@ -1174,13 +1235,21 @@ const PaperSubmissions = () => {
         </div>
       )}
 
-      {/* 7. Automated Double-Blind Peer Reviewer Assignment & Redactor Modal */}
       {redactorArticle && (
         <AutoAssignRedactorModal
           isOpen={!!redactorArticle}
           onClose={() => setRedactorArticle(null)}
           article={redactorArticle}
-          reviewers={users.filter(u => ['reviewer', 'editor', 'assistant editor', 'admin'].includes(u.role_name?.toLowerCase()))}
+          reviewers={
+            approvedReviewers.length > 0 
+              ? approvedReviewers.map(r => ({
+                  user_id: r.user_id,
+                  display_name: `✓ ${r.full_name} (${r.academic_position})`,
+                  email: r.institutional_email,
+                  role_name: 'Approved Reviewer'
+                }))
+              : users.filter(u => ['reviewer', 'editor', 'assistant editor', 'admin'].includes(u.role_name?.toLowerCase()))
+          }
           onAssigned={fetchData}
         />
       )}

@@ -47,7 +47,7 @@ export const teamMembers = [
   },
   {
     id: 3,
-    name: "Aritra Banerjee",
+    name: "Dr. Aritra Banerjee",
     role: "Managing Editor",
     badge: "Managing Editor",
     category: "managing",
@@ -57,7 +57,7 @@ export const teamMembers = [
     email: "managing-editor@theliteraryscientist.org",
     secondaryEmail: "registrar@theliteraryscientist.org",
     location: "Kolkata, West Bengal, India",
-    bio: "Aritra Banerjee serves as the Managing Editor of The Literary Scientist, responsible for coordinating the publication schedule, managing technical infrastructure, metadata indexing, submission workflows, and issue production.",
+    bio: "Dr. Aritra Banerjee serves as the Managing Editor of The Literary Scientist, responsible for coordinating the publication schedule, managing technical infrastructure, metadata indexing, submission workflows, and issue production.",
     responsibilities: [
       "Overseeing the end-to-end publication schedule and managing editor workflows",
       "Maintaining online journal servers, database security, and technical platforms",
@@ -127,27 +127,6 @@ export const teamMembers = [
     description: "Coordinates author correspondence, copyediting, proofreading, and journal stylesheet adherence."
   },
   {
-    id: 7,
-    name: "Shibhangi",
-    role: "Assistant Editor",
-    badge: "Assistant Editor",
-    category: "assistant",
-    image: "/Team Members/Assistant Editor1.png",
-    imagePosition: "50% 10%",
-    department: "Editorial Secretariat",
-    institution: "The Literary Scientist",
-    email: "shibhangi_assistanteditor@theliteraryscientist.org",
-    location: "West Bengal, India",
-    bio: "Shibhangi serves as Assistant Editor, specializing in layout production, multilingual text verification in English and Bengali, and publication pipeline support.",
-    responsibilities: [
-      "Supervising multilingual typesetting in English and Bengali",
-      "Verifying table, figure, and appendix rendering in publication-ready PDFs",
-      "Liaising with the technical team for digital issue deployment and archiving",
-      "Supporting distribution of accepted articles and open-access promotion"
-    ],
-    description: "Assists in layout management, issue production, and multilingual academic editing."
-  },
-  {
     id: 8,
     name: "Juin Piyada",
     role: "Jr. UI/UX Designer & Technical Support",
@@ -168,5 +147,25 @@ export const teamMembers = [
       "Assisting in platform deployment, repository indexing, and digital maintenance"
     ],
     description: "Leads UI/UX design, web interface responsiveness, system uptime, and technical author support."
+  },
+  {
+    id: 10,
+    name: "Soham Laha",
+    role: "Intern",
+    badge: "Intern",
+    category: "intern",
+    image: "/Team Members/Soham Laha.jpg",
+    imagePosition: "50% 15%",
+    department: "Editorial & Research Internship",
+    institution: "The Literary Scientist",
+    email: "editorial@theliteraryscientist.org",
+    location: "West Bengal, India",
+    bio: "Soham Laha is an Intern at The Literary Scientist, supporting editorial coordination, manuscript formatting, and research documentation.",
+    responsibilities: [
+      "Assisting the editorial team with manuscript screening and formatting",
+      "Supporting metadata preparation and proofreading workflows",
+      "Helping coordinate editorial communications and issue preparation"
+    ],
+    description: "Supports editorial coordination, manuscript formatting, and research documentation."
   }
 ];

@@ -410,7 +410,7 @@ const Home = () => {
     title: "Volume II | Issue I",
     volume: "Volume II",
     issue: "Issue I",
-    date: "2026",
+    date: "25 December 2026",
     description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
     coverImg: "/annousments/volume2_issue1.jpg",
     articlesCount: 6
@@ -1123,6 +1123,99 @@ const Home = () => {
                 >
                   <FaBookOpen className="text-xs" /> Jump to Articles ({vol2Articles.length})
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* IMPRINT & EDITORIAL BOARD */}
+        <div className="bg-white border border-[#EBE6DE] rounded-3xl p-6 sm:p-8 md:p-10 mb-10 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#EBE6DE]">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[#8E7C68] font-bold text-xs uppercase tracking-widest mb-1">
+                VOLUME II | ISSUE I | 25.12.2026
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E2530]">
+                Imprint &amp; Editorial Board
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setActivePdfArticle({
+                  title: "Imprint & Editorial Board — Volume II, Issue I",
+                  author: "The Literary Scientist (TLS)",
+                  category: "IMPRINT",
+                  issueTag: "Vol II, Issue I (25.12.2026)",
+                  pages: "Front Matter",
+                  pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/01_TLS_Vol_II_Issue_I_Imprint_Editorial_Board.pdf"
+                })}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#FAF7F2] hover:bg-[#EFEAE1] text-[#1E2530] border border-[#E5E0D8] rounded-xl text-xs font-bold transition-all cursor-pointer"
+              >
+                <FaFilePdf className="text-[#8E7C68]" /> Imprint PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePdfArticle({
+                  title: "Table of Contents — Volume II, Issue I",
+                  author: "The Literary Scientist (TLS)",
+                  category: "CONTENTS",
+                  issueTag: "Vol II, Issue I (25.12.2026)",
+                  pages: "1–116",
+                  pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/02_TLS_Vol_II_Issue_I_Contents.pdf"
+                })}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#1E2530] hover:bg-[#323C4B] text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
+              >
+                <FaBookOpen className="text-xs" /> Contents PDF
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-xs sm:text-sm text-[#4A4F55] leading-relaxed">
+            {/* Publication Information */}
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-[#1E2530] border-b border-[#F0EDE6] pb-2">
+                Publication Information (Imprint)
+              </h4>
+              <p><strong className="text-[#1E2530]">Journal Title:</strong> The Literary Scientist (TLS): A Multi-Disciplinary Journal for Literature and Science</p>
+              <p><strong className="text-[#1E2530]">ISSN:</strong> 3048-7366 (Online) | <strong className="text-[#1E2530]">Volume &amp; Issue:</strong> Volume II, Issue I | <strong className="text-[#1E2530]">Publication Date:</strong> 25 December 2026</p>
+              <p><strong className="text-[#1E2530]">Frequency:</strong> Thrice a Year | <strong className="text-[#1E2530]">Languages:</strong> English &amp; Bengali | <strong className="text-[#1E2530]">Access:</strong> Online, Open Access (CC BY 4.0)</p>
+              <p><strong className="text-[#1E2530]">Review &amp; Ethics Policy:</strong> Double-Blind Peer-Reviewed (COPE-aligned); Plagiarism Threshold: 10% Maximum</p>
+              <p><strong className="text-[#1E2530]">Indexing &amp; Archiving:</strong> Google Scholar; Zenodo (CERN Open Science Repository)</p>
+              <p><strong className="text-[#1E2530]">Publisher:</strong> Md Arif Uddin Mondal (Editor-in-Chief), Assistant Professor, Department of Basic Science and Humanities, Swami Vivekananda Institute of Science and Technology (SVIST), Vill–Khodarbazar Nischintapur, P.O. &amp; P.S. Baruipur, South 24 Parganas, Kolkata–700144, West Bengal, India</p>
+              <p><strong className="text-[#1E2530]">Editorial Office:</strong> editor-in-chief@theliteraryscientist.org | <strong className="text-[#1E2530]">Phone:</strong> +91 7980206261</p>
+
+              <h4 className="text-sm font-bold uppercase tracking-wider text-[#1E2530] border-b border-[#F0EDE6] pb-2 pt-3">
+                Editorial Leadership &amp; Operational Team
+              </h4>
+              <ul className="space-y-1.5 list-disc list-inside">
+                <li><strong className="text-[#1E2530]">Editor-in-Chief &amp; Co-Founder:</strong> Md Arif Uddin Mondal — Assistant Professor, Department of Basic Science and Humanities, Swami Vivekananda Institute of Science and Technology (SVIST)</li>
+                <li><strong className="text-[#1E2530]">Managing Editor:</strong> Dr Aritra Banerjee — Assistant Professor, Department of English and Literary Studies, Brainware University</li>
+                <li><strong className="text-[#1E2530]">Co-Founder, Associate Editor &amp; Technical Lead Master:</strong> Mrs. Suhana Parvin</li>
+                <li><strong className="text-[#1E2530]">Associate Editors:</strong> Ratul Ghosh; Soumabha Chakraborty</li>
+                <li><strong className="text-[#1E2530]">Assistant Editor:</strong> Swagata Basu</li>
+                <li><strong className="text-[#1E2530]">Technical Support:</strong> Juin Piyada (Jr. UI/UX Designer &amp; Technical Support)</li>
+              </ul>
+            </div>
+
+            {/* Editorial Board & Policies */}
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-[#1E2530] border-b border-[#F0EDE6] pb-2">
+                Editorial Board
+              </h4>
+              <ul className="space-y-1.5 list-disc list-inside">
+                <li><strong className="text-[#1E2530]">Dr. Mrinmoy Pramanick</strong> — Associate Professor, School of Language, Literature and Culture Studies, Jawaharlal Nehru University (JNU), New Delhi</li>
+                <li><strong className="text-[#1E2530]">Prof. Chitrita Banerjee</strong> — Associate Professor, Department of Bengali, Shri Shikshayatan College, Kolkata</li>
+                <li><strong className="text-[#1E2530]">Dr. Soma Mukherjee</strong> — Assistant Professor, Department of Comparative Literature, Visva-Bharati, Santiniketan</li>
+                <li><strong className="text-[#1E2530]">Prof. Jaydeep Rishi</strong> — Associate Professor &amp; Joint PG Coordinator, Department of English, Sarojini Naidu College for Women, Kolkata</li>
+                <li><strong className="text-[#1E2530]">Dr. Devarati Jana</strong> — Assistant Professor, Department of Bengali, Presidency University, Kolkata</li>
+                <li><strong className="text-[#1E2530]">Dr. Ajmul Hoque</strong> — Assistant Professor, Department of Bengali, Dinabandhu Mahavidyalaya, Bongaon</li>
+                <li><strong className="text-[#1E2530]">Dr. Arundhuti Das</strong> — Assistant Professor, Department of Bengali, St. Xavier’s School, Kolkata</li>
+              </ul>
+
+              <div className="bg-[#FAF7F2] border border-[#E5E0D8] rounded-2xl p-4 mt-4 space-y-2 text-xs">
+                <p><strong className="text-[#1E2530]">Open Access &amp; Copyright:</strong> The Literary Scientist (TLS): A Multi-Disciplinary Journal for Literature and Science follows an Open Access Policy under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Readers may read, download, copy, distribute, and cite published work provided the author(s) and the Journal name are appropriately credited.</p>
+                <p><strong className="text-[#1E2530]">Editorial Disclaimer:</strong> The views, interpretations, and factual accuracy of the articles published in this issue are solely the responsibility of their respective authors and do not necessarily reflect the views of the Editorial Board or the publisher.</p>
               </div>
             </div>
           </div>

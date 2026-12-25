@@ -1221,6 +1221,68 @@ const Home = () => {
           </div>
         </div>
 
+        {/* CONTENTS SECTION */}
+        <div className="bg-white border border-[#EBE6DE] rounded-3xl p-6 sm:p-8 md:p-10 mb-10 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#EBE6DE] text-xs text-[#5F646D]">
+            <span className="font-semibold text-[#1E2530]">ISSN: 3048-7366 (Online) • https://theliteraryscientist.org/</span>
+            <span className="font-bold uppercase tracking-wider text-[#8E7C68]">Volume II | Issue I | 25.12.2026</span>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E2530] mb-6">
+            CONTENTS
+          </h3>
+
+          <div className="space-y-6">
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#8E7C68] mb-3 pb-1.5 border-b border-[#F0EDE6]">
+                EDITORIAL
+              </h4>
+              {vol2Articles.slice(0, 1).map((art) => (
+                <div
+                  key={art.id}
+                  onClick={() => setActivePdfArticle(art)}
+                  className="flex items-start justify-between gap-4 py-2 cursor-pointer group"
+                >
+                  <div>
+                    <p className="font-serif font-bold text-sm sm:text-base text-[#1E2530] group-hover:text-[#8E7C68] transition-colors">
+                      {art.title}
+                    </p>
+                    <p className="text-xs text-[#5F646D] mt-0.5">{art.author}</p>
+                  </div>
+                  <span className="text-xs font-bold text-[#1E2530] shrink-0">pp. {art.pages}</span>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#8E7C68] mb-3 pb-1.5 border-b border-[#F0EDE6]">
+                RESEARCH ARTICLES
+              </h4>
+              <div className="divide-y divide-[#F0EDE6]">
+                {vol2Articles.slice(1).map((art) => (
+                  <div
+                    key={art.id}
+                    onClick={() => setActivePdfArticle(art)}
+                    className="flex items-start justify-between gap-4 py-3 cursor-pointer group"
+                  >
+                    <div>
+                      <p className="font-serif font-bold text-sm sm:text-base text-[#1E2530] group-hover:text-[#8E7C68] transition-colors">
+                        {art.title}
+                      </p>
+                      <p className="text-xs text-[#5F646D] mt-0.5">{art.author}</p>
+                    </div>
+                    <span className="text-xs font-bold text-[#1E2530] shrink-0">pp. {art.pages}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-6 pt-4 border-t border-[#EBE6DE] text-xs text-[#5F646D] leading-relaxed">
+            <strong className="text-[#1E2530]">The Literary Scientist (TLS):</strong> A Multi-Disciplinary Journal for Literature and Science follows an Open Access Policy for copyright and licensing. If you are using or reproducing any content, you need to appropriately cite the author(s) and the Journal name.
+          </p>
+        </div>
+
         {/* Section Header for Table of Contents */}
         <div id="articles-list" className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-[#EBE6DE] gap-4">
           <div>

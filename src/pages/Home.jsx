@@ -410,7 +410,7 @@ const Home = () => {
     title: "Volume II | Issue I",
     volume: "Volume II",
     issue: "Issue I",
-    date: "25 December 2026",
+    date: "2026",
     description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
     coverImg: "/annousments/volume2_issue1.jpg",
     articlesCount: 6

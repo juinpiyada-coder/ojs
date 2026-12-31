@@ -305,19 +305,10 @@ const defaultPreviousIssues = [
     id: "vol-2-iss-1",
     volume: "Volume II | Issue I (2026)",
     date: "2026",
-    status: "LATEST ISSUE",
+    status: "ARCHIVED ISSUE",
     coverImg: "/annousments/volume2_issue1.jpg",
     description: "Featuring peer-reviewed scholarship on trauma, violence, discipline, gendered honour, and psychoanalytic narratives.",
-    link: "/current-issue"
-  },
-  {
-    id: "vol-2-iss-2",
-    volume: "Volume II | Issue II (2026)",
-    date: "2026",
-    status: "UPCOMING ISSUE",
-    coverImg: "/annousments/volume2_issue2.jpg",
-    description: "Upcoming issue of The Literary Scientist: A Multi-Disciplinary Journal for Literature and Science.",
-    link: "/current-issue"
+    link: "/archive"
   }
 ];
 
@@ -425,13 +416,13 @@ const Home = () => {
   // Live Database States
   const [liveArticles, setLiveArticles] = useState(vol2Articles);
   const [currentIssueInfo, setCurrentIssueInfo] = useState({
-    title: "Volume II | Issue I",
+    title: "Volume II | Issue II",
     volume: "Volume II",
-    issue: "Issue I",
+    issue: "Issue II",
     date: "2026",
     description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
-    coverImg: "/annousments/volume2_issue1.jpg",
-    articlesCount: 6
+    coverImg: "/annousments/volume2_issue2.jpg",
+    articlesCount: 4
   });
   const [previousIssuesList, setPreviousIssuesList] = useState(defaultPreviousIssues);
 

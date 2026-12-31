@@ -89,12 +89,12 @@ const CurrentIssue = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [articles, setArticles] = useState(defaultIssueArticles);
   const [issueInfo, setIssueInfo] = useState({
-    title: "Volume II | Issue I (2026)",
-    date: "2026",
+    title: "Volume II | Issue II (31 December 2026)",
+    date: "31 December 2026",
     volume: "Volume II",
-    issue: "Issue I",
-    coverImg: "/annousments/volume2_issue1.jpg",
-    description: "This edition brings together rigorous cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities."
+    issue: "Issue II",
+    coverImg: "/annousments/volume2_issue2.jpg",
+    description: "Featuring peer-reviewed scholarship on comparative translation, Fourth World perspectives, womanhood and human compassion, eco-criticism, and Victorian literature."
   });
   const [activePdfViewer, setActivePdfViewer] = useState(null);
   const [activeModalPoster, setActiveModalPoster] = useState(null);

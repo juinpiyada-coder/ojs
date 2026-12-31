@@ -331,63 +331,63 @@ const formatTitle = (str) => {
 const vol2Articles = [
   {
     id: 1,
-    title: "Editorial: The Ordinary Life of Violence",
-    author: "Dr Aritra Banerjee",
+    title: "Editorial",
+    author: "Soumabha Chakraborty",
     category: "EDITORIAL",
-    issueTag: "Vol II, Issue I (2026)",
+    issueTag: "Vol II, Issue II (2026)",
     pages: "1–2",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/03_TLS_Vol_II_Issue_I_Editorial_Dr_Aritra_Banerjee.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_Editorial_Soumabha_Chakraborty.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   },
   {
     id: 2,
-    title: "Inaudible Trauma: A Silent Tool of Violence in Saratchandra Chattopadhyay’s Arakshaneeya",
-    author: "Keya Sadhukhan",
+    title: "Reception of Upendrakishore’s Selected Tales in English Translations by Satyajit Ray and William Radice: A Comparative Study",
+    author: "Sucharita Banerjee",
     category: "RESEARCH ARTICLE",
-    issueTag: "Vol II, Issue I (2026)",
-    pages: "3–22",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/04_TLS_Vol_II_Issue_I_Paper_1_Keya_Sadhukhan.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    issueTag: "Vol II, Issue II (2026)",
+    pages: "3–21",
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_01_Sucharita_Banerjee.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   },
   {
     id: 3,
-    title: "Bodies on Loan: Discipline, Appropriation, and Resistance in Barbie’s Princess and Fairy Narratives",
-    author: "Wrinita Sarkar",
+    title: "Writing Back to History: Fourth World Perspectives and the Counter-Archive in Mamang Dai’s “The Voice of the Mountain” and “The Missing Link”",
+    author: "Moupiya Jana",
     category: "RESEARCH ARTICLE",
-    issueTag: "Vol II, Issue I (2026)",
-    pages: "23–47",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/05_TLS_Vol_II_Issue_I_Paper_2_Wrinita_Sarkar.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    issueTag: "Vol II, Issue II (2026)",
+    pages: "22–42",
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_02_Moupiya_Jana.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   },
   {
     id: 4,
-    title: "Ritualising Violence: The Social Production of Trauma in The Lottery and The Ones Who Walk Away from Omelas",
-    author: "Soham Laha",
+    title: "Tradition of Womanhood and Human Compassion Through the Lens of Kranti Kanade’s Chaitra",
+    author: "Dr. Kirti Prakash Sangole",
     category: "RESEARCH ARTICLE",
-    issueTag: "Vol II, Issue I (2026)",
-    pages: "48–74",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/06_TLS_Vol_II_Issue_I_Paper_3_Soham_Laha.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    issueTag: "Vol II, Issue II (2026)",
+    pages: "43–54",
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_03_Kirti_Prakash_Sangole.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   },
   {
     id: 5,
-    title: "Gendered Honour, Ritualised Violence, and Collective Complicity in Gabriel García Márquez’s Chronicle of a Death Foretold",
-    author: "Anushka Bose",
+    title: "The Sundarbans as Counter-Archive: Historically Suppressed Narratives of Place in Amitav Ghosh’s The Hungry Tide",
+    author: "Ms. Pallabi Gharami",
     category: "RESEARCH ARTICLE",
-    issueTag: "Vol II, Issue I (2026)",
-    pages: "75–95",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/07_TLS_Vol_II_Issue_I_Paper_4_Anushka_Bose.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    issueTag: "Vol II, Issue II (2026)",
+    pages: "55–68",
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_04_Pallabi_Gharami.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   },
   {
     id: 6,
-    title: "Psychoanalytic Aspects of Victor’s Urge to Create, Formation of the Monster’s Psyche, and the Society as the Mirror of the Mainstream Abrahamic Narratives’ Hierarchical Moral Binarism in Mary Shelley’s Frankenstein",
-    author: "Afat Rubayet Mondal",
-    category: "RESEARCH ARTICLE",
-    issueTag: "Vol II, Issue I (2026)",
-    pages: "96–116",
-    pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/08_TLS_Vol_II_Issue_I_Paper_5_Afat_Rubayet_Mondal.pdf",
-    coverImg: "/annousments/volume2_issue1.jpg"
+    title: "The Sign of the Four: A Journey Through Mystery, Victorian London and the Human Desire for Wealth",
+    author: "Jeet Raha",
+    category: "BOOK REVIEW",
+    issueTag: "Vol II, Issue II (2026)",
+    pages: "69–78",
+    pdfUrl: "/Vol%20II%20Issu%20II/TLS_II_II_05_Jeet_Raha.pdf",
+    coverImg: "/annousments/volume2_issue2.jpg"
   }
 ];
 
@@ -1275,6 +1275,77 @@ const Home = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Published Research Articles List */}
+        <div id="articles-list" className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-[#EBE6DE] gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[#8E7C68] font-bold text-xs uppercase tracking-widest mb-1.5">
+              <FaBookOpen className="text-xs" /> TABLE OF CONTENTS
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E2530]">
+              Published Research Articles
+            </h3>
+            <p className="text-[#5F646D] text-sm mt-1">
+              Select any paper below to view full details and download the peer-reviewed PDF manuscript.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {vol2Articles.map((art, idx) => (
+            <article
+              key={art.id}
+              className="group bg-white border border-[#EBE6DE] hover:border-[#C9BFB0] rounded-2xl p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6"
+            >
+              <div className="flex items-start gap-4 sm:gap-5 flex-1">
+                <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E5E0D8] text-[#8E7C68] font-serif font-bold text-base items-center justify-center group-hover:bg-[#1E2530] group-hover:text-white group-hover:border-[#1E2530] transition-colors">
+                  {String(idx + 1).padStart(2, '0')}
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="sm:hidden inline-block px-2 py-0.5 bg-[#FAF7F2] border border-[#E5E0D8] text-[#8E7C68] rounded text-[10px] font-bold">
+                      #{String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E7C68]">
+                      {art.category}
+                    </span>
+                    <span className="text-[#D4CBC0] text-xs">•</span>
+                    <span className="text-[11px] font-medium text-[#5F646D]">
+                      {art.issueTag}
+                    </span>
+                  </div>
+
+                  <h4
+                    onClick={() => setActivePdfArticle(art)}
+                    className="text-base sm:text-lg font-serif font-bold text-[#1E2530] group-hover:text-[#8E7C68] transition-colors leading-snug cursor-pointer mb-2"
+                  >
+                    {art.title}
+                  </h4>
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4A4F55]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#1E2530]">
+                      <FaUser className="text-[#8E7C68] text-[10px]" />
+                      {art.author}
+                    </span>
+                    <span className="text-[#D4CBC0]">•</span>
+                    <span className="text-[#5F646D]">pp. {art.pages}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex-shrink-0 flex items-center gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#F0EDE6]">
+                <button
+                  onClick={() => setActivePdfArticle(art)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF7F2] hover:bg-[#1E2530] text-[#1E2530] hover:text-white border border-[#E5E0D8] hover:border-[#1E2530] rounded-xl text-xs font-bold transition-all cursor-pointer group/btn"
+                >
+                  <FaBookOpen className="text-[#8E7C68] group-hover/btn:text-white text-xs transition-colors" />
+                  <span>Read Article</span>
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
       </AnimatedSection>

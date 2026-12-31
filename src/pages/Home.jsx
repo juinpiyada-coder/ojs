@@ -309,6 +309,15 @@ const defaultPreviousIssues = [
     coverImg: "/annousments/volume2_issue1.jpg",
     description: "Featuring peer-reviewed scholarship on trauma, violence, discipline, gendered honour, and psychoanalytic narratives.",
     link: "/current-issue"
+  },
+  {
+    id: "vol-2-iss-2",
+    volume: "Volume II | Issue II (2026)",
+    date: "2026",
+    status: "UPCOMING ISSUE",
+    coverImg: "/annousments/volume2_issue2.jpg",
+    description: "Upcoming issue of The Literary Scientist: A Multi-Disciplinary Journal for Literature and Science.",
+    link: "/current-issue"
   }
 ];
 

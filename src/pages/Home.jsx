@@ -300,6 +300,15 @@ const defaultPreviousIssues = [
     coverImg: "/annousments/image2.png",
     description: "Cross-disciplinary investigations exploring contemporary mythological literature, cinema, gendered rural agency, folk art traditions, eco-criticism, and transnational identities.",
     link: "/archive?issue=vol-1-iss-3"
+  },
+  {
+    id: "vol-2-iss-1",
+    volume: "Volume II | Issue I (2026)",
+    date: "2026",
+    status: "LATEST ISSUE",
+    coverImg: "/annousments/volume2_issue1.jpg",
+    description: "Featuring peer-reviewed scholarship on trauma, violence, discipline, gendered honour, and psychoanalytic narratives.",
+    link: "/current-issue"
   }
 ];
 

@@ -1197,6 +1197,85 @@ const Home = () => {
             </div>
           </div>
         </div>
+        {/* CONTENTS (VOLUME II, ISSUE II) */}
+        <div className="bg-white border border-[#EBE6DE] rounded-3xl p-6 sm:p-8 md:p-10 mb-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#EBE6DE] text-xs text-[#5F646D]">
+            <span className="font-semibold text-[#1E2530]">ISSN: 3048-7366 (Online) • https://theliteraryscientist.org/</span>
+            <span className="font-bold uppercase tracking-wider text-[#8E7C68]">Volume II | Issue II | 31.12.2026</span>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E2530] mb-6">
+            CONTENTS
+          </h3>
+
+          <div className="space-y-6">
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#8E7C68] mb-3 pb-1.5 border-b border-[#F0EDE6]">
+                EDITORIAL
+              </h4>
+              <div className="flex items-start justify-between gap-4 py-2">
+                <div>
+                  <p className="font-serif font-bold text-sm sm:text-base text-[#1E2530]">Editorial</p>
+                  <p className="text-xs text-[#5F646D] mt-0.5">Soumabha Chakraborty</p>
+                </div>
+                <span className="text-xs font-bold text-[#1E2530] shrink-0">pp. 1–2</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#8E7C68] mb-3 pb-1.5 border-b border-[#F0EDE6]">
+                RESEARCH ARTICLES
+              </h4>
+              <div className="divide-y divide-[#F0EDE6]">
+                {[
+                  {
+                    title: "Reception of Upendrakishore’s Selected Tales in English Translations by Satyajit Ray and William Radice: A Comparative Study",
+                    author: "Sucharita Banerjee",
+                    pages: "3–21"
+                  },
+                  {
+                    title: "Writing Back to History: Fourth World Perspectives and the Counter-Archive in Mamang Dai’s “The Voice of the Mountain” and “The Missing Link”",
+                    author: "Moupiya Jana",
+                    pages: "22–42"
+                  },
+                  {
+                    title: "Tradition of Womanhood and Human Compassion Through the Lens of Kranti Kanade’s Chaitra",
+                    author: "Dr. Kirti Prakash Sangole",
+                    pages: "43–54"
+                  },
+                  {
+                    title: "The Sundarbans as Counter-Archive: Historically Suppressed Narratives of Place in Amitav Ghosh’s The Hungry Tide",
+                    author: "Ms. Pallabi Gharami",
+                    pages: "55–68"
+                  }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start justify-between gap-4 py-3">
+                    <div>
+                      <p className="font-serif font-bold text-sm sm:text-base text-[#1E2530]">{item.title}</p>
+                      <p className="text-xs text-[#5F646D] mt-0.5">{item.author}</p>
+                    </div>
+                    <span className="text-xs font-bold text-[#1E2530] shrink-0">pp. {item.pages}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-[#8E7C68] mb-3 pb-1.5 border-b border-[#F0EDE6]">
+                BOOK REVIEW
+              </h4>
+              <div className="flex items-start justify-between gap-4 py-2">
+                <div>
+                  <p className="font-serif font-bold text-sm sm:text-base text-[#1E2530]">
+                    The Sign of the Four: A Journey Through Mystery, Victorian London and the Human Desire for Wealth
+                  </p>
+                  <p className="text-xs text-[#5F646D] mt-0.5">Jeet Raha</p>
+                </div>
+                <span className="text-xs font-bold text-[#1E2530] shrink-0">pp. 69–78</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
       </AnimatedSection>
 

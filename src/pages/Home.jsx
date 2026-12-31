@@ -595,17 +595,17 @@ const Home = () => {
           <div className="lg:col-span-4 xl:col-span-4 relative flex items-center justify-center">
             <div 
               onClick={() => setActiveModalPoster({
-                src: "/annousments/volume2_issue1.jpg",
-                title: `The Literary Scientist — Volume II | Issue I`,
+                src: "/annousments/volume1_issue3.jpg",
+                title: `The Literary Scientist — ${currentPaper.issueTag || 'Volume II | Issue II'}`,
                 subtitle: `Official Issue Cover Artwork • ISSN: 3048-7366 (ONLINE)`,
-                downloadName: `The_Literary_Scientist_Volume_II_Issue_I_Cover.jpg`,
+                downloadName: `The_Literary_Scientist_Cover.jpg`,
                 pdfLink: currentPaper.pdfUrl
               })}
               className="relative group cursor-pointer w-full max-w-[220px] sm:max-w-[240px] lg:max-w-[260px] h-[230px] sm:h-[260px] lg:h-[290px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/15 bg-[#12151A] flex items-center justify-center transform transition-transform duration-300 hover:scale-[1.02]"
             >
               <img
-                src="/annousments/volume2_issue1.jpg"
-                alt={`Cover for Volume II | Issue I`}
+                src="/annousments/volume1_issue3.jpg"
+                alt={`Cover for ${currentPaper.title}`}
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 loading="eager"
               />

@@ -19,6 +19,67 @@ import {
 
 const defaultArchiveVolumes = [
   {
+    id: "vol-2-iss-1",
+    volumeNumber: 2,
+    issueNumber: 1,
+    year: 2026,
+    volume: "Volume II, Issue I",
+    date: "25 December 2026",
+    status: "Archived Issue",
+    coverImg: "/annousments/volume2_issue1.jpg",
+    description: "Features 6 peer-reviewed articles exploring trauma, violence, discipline, gendered honour, and psychoanalytic narratives.",
+    articles: [
+      {
+        id: 1,
+        title: "Editorial: The Ordinary Life of Violence",
+        author: "Dr Aritra Banerjee",
+        pages: "1–2",
+        category: "EDITORIAL",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/03_TLS_Vol_II_Issue_I_Editorial_Dr_Aritra_Banerjee.pdf"
+      },
+      {
+        id: 2,
+        title: "Inaudible Trauma: A Silent Tool of Violence in Saratchandra Chattopadhyay’s Arakshaneeya",
+        author: "Keya Sadhukhan",
+        pages: "3–22",
+        category: "RESEARCH ARTICLE",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/04_TLS_Vol_II_Issue_I_Paper_1_Keya_Sadhukhan.pdf"
+      },
+      {
+        id: 3,
+        title: "Bodies on Loan: Discipline, Appropriation, and Resistance in Barbie’s Princess and Fairy Narratives",
+        author: "Wrinita Sarkar",
+        pages: "23–47",
+        category: "RESEARCH ARTICLE",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/05_TLS_Vol_II_Issue_I_Paper_2_Wrinita_Sarkar.pdf"
+      },
+      {
+        id: 4,
+        title: "Ritualising Violence: The Social Production of Trauma in The Lottery and The Ones Who Walk Away from Omelas",
+        author: "Soham Laha",
+        pages: "48–74",
+        category: "RESEARCH ARTICLE",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/06_TLS_Vol_II_Issue_I_Paper_3_Soham_Laha.pdf"
+      },
+      {
+        id: 5,
+        title: "Gendered Honour, Ritualised Violence, and Collective Complicity in Gabriel García Márquez’s Chronicle of a Death Foretold",
+        author: "Anushka Bose",
+        pages: "75–95",
+        category: "RESEARCH ARTICLE",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/07_TLS_Vol_II_Issue_I_Paper_4_Anushka_Bose.pdf"
+      },
+      {
+        id: 6,
+        title: "Psychoanalytic Aspects of Victor’s Urge to Create, Formation of the Monster’s Psyche, and the Society as the Mirror of the Mainstream Abrahamic Narratives’ Hierarchical Moral Binarism in Mary Shelley’s Frankenstein",
+        author: "Afat Rubayet Mondal",
+        pages: "96–116",
+        category: "RESEARCH ARTICLE",
+        pdfUrl: "/TLS_Vol_II_Issue_I_Separate_PDFs/08_TLS_Vol_II_Issue_I_Paper_5_Afat_Rubayet_Mondal.pdf"
+      }
+    ]
+  },
+  {
     id: "vol-1-iss-3",
     volumeNumber: 1,
     issueNumber: 3,
